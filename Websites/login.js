@@ -1,3 +1,4 @@
+
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 
@@ -32,7 +33,7 @@ loginForm.addEventListener("submit", function (event) {
     }
 
     // 4. Validate password requirements
-        const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d\s])\S{8,}$/;;
+    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d\s])\S{8,}$/;
 
     if (!passwordPattern.test(password)) {
         showLoginMessage(
@@ -57,7 +58,7 @@ loginForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // 6. Match name, email, and password for the SAME student
+    // 6. Match name, email, and password
     const student = users.find(user =>
         user &&
         typeof user.name === "string" &&
@@ -68,12 +69,26 @@ loginForm.addEventListener("submit", function (event) {
         user.password === password
     );
 
-    // 7. Display result
+    // 7. Display result and save login session
     if (student) {
+        const currentStudent = {
+            name: student.name,
+            email: student.email
+        };
+
+        localStorage.setItem(
+            "currentStudent",
+            JSON.stringify(currentStudent)
+        );
+
         showLoginMessage(
             "Login successful! Welcome, " + student.name + "!",
             "green"
-        );
+        )
+        setTimeout(function() {
+    window.location.href = "dashboard.html";
+}, 1000);
+        
     } else {
         showLoginMessage(
             "Invalid name, email, or password. Please check your details.",

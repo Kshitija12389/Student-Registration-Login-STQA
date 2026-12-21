@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management - Student Portal</title>
+    <link rel="stylesheet" href="library.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Student Portal</div>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="index.html">Register</a>
+            <a href="login.html">Login</a>
+            <a href="admin.html">Admin</a>
+            <a href="library.html" class="active">Library</a>
+        </nav>
+    </header>
+
+    <section class="library-header">
+        <h1>Library Management System</h1>
+        <p>Explore books and find your next favourite read.</p>
+    </section>
+
+    <section class="search-section">
+        <h2>Book Catalogue</h2>
+
+        <input
+            type="text"
+            id="searchBook"
+            placeholder="Search by book title or author..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+        </select>
+    </section>
+
+    <p id="noBooksMessage" style="display: none; text-align: center;">
+        No books found. Try a different search.
+    </p>
+
+    <section class="books-section">
+        <div class="book-container" id="bookContainer">
+            <!-- Books will be loaded dynamically using JavaScript -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Student Management System. All Rights Reserved.</p>
+    </footer>
+
+    <script src="library.js"></script>
+
+</body>
+</html>

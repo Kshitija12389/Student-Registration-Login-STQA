@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Borrowed Books</title>
+    <link rel="stylesheet" href="my-books.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Student Portal</div>
+
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="index.html">Register</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="library.html">Library</a></li>
+                <li><a href="my-books.html" class="active">My Books</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- My Borrowed Books Section -->
+    <main class="my-books-container">
+
+        <h1>My Borrowed Books</h1>
+        <p class="subtitle">View the books you have borrowed from the library.</p>
+
+        <div class="student-info">
+            <h3>Student Details</h3>
+            <p id="studentName">Student Name:</p>
+            <p id="studentEmail">Email Address:</p>
+        </div>
+
+        <h2>Borrowed Books</h2>
+
+        <div id="borrowedBooksList" class="borrowed-books-list">
+            <!-- Borrowed books will appear here -->
+        </div>
+
+        <p id="noBorrowedBooks" style="display: none;">
+            You have not borrowed any books yet.
+        </p>
+
+        <a href="library.html" class="back-button">Browse Library</a>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Student Management System. All rights reserved.</p>
+    </footer>
+<script src="my-books.js"></script>
+</body>
+</html>

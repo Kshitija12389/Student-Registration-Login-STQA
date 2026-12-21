@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Student Management System</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Student Portal - Admin</div>
+
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="admin.html" class="active">Admin Panel</a></li>
+                <li><a href="library.html">Library</a></li>
+                <li><a href="#" id="adminLogout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <!-- Admin Login Section -->
+        <section id="adminLoginSection" class="admin-login-card">
+
+            <h1>Admin Login</h1>
+            <p>Login to manage the library catalogue.</p>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+                    <label for="adminEmail">Email</label>
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        placeholder="Enter registered admin email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Enter admin password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Login</button>
+
+                <p id="adminLoginMessage"></p>
+
+            </form>
+
+            <p>
+                Not registered?
+                <a href="admin-register.html">Register as Admin</a>
+            </p>
+
+        </section>
+
+
+        <!-- Admin Dashboard Section -->
+        <section id="adminDashboard" style="display: none;">
+
+            <div class="admin-heading">
+                <h1>Admin Dashboard</h1>
+                <p>Manage your library books and categories here.</p>
+            </div>
+
+
+            <!-- Add New Book -->
+            <div class="admin-card">
+
+                <h2>Add New Book</h2>
+
+                <form id="addBookForm">
+
+                    <div class="form-group">
+                        <label for="bookTitle">Book Title</label>
+                        <input
+                            type="text"
+                            id="bookTitle"
+                            placeholder="Enter book title"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookAuthor">Author</label>
+                        <input
+                            type="text"
+                            id="bookAuthor"
+                            placeholder="Enter author name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookCategory">Category</label>
+
+                        <select id="bookCategory" required>
+                            <option value="">Select Category</option>
+                        </select>
+
+                    </div>
+
+                    <button type="submit">Add Book</button>
+
+                    <p id="addBookMessage"></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- Manage Book Categories -->
+            <div class="admin-card">
+
+                <h2>Manage Book Categories</h2>
+
+                <form id="addCategoryForm">
+
+                    <div class="form-group">
+                        <label for="categoryName">New Category Name</label>
+
+                        <input
+                            type="text"
+                            id="categoryName"
+                            placeholder="Enter new category name"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">Add Category</button>
+
+                    <p id="categoryMessage"></p>
+
+                </form>
+
+                <h3>Available Categories</h3>
+
+                <div id="adminCategoryList"></div>
+
+            </div>
+
+
+            <!-- Manage Library Books -->
+            <div class="admin-card">
+
+                <h2>Manage Library Books</h2>
+
+                <div id="adminBookList">
+                    <!-- Books will appear here dynamically -->
+                </div>
+
+                <p id="noAdminBooks" style="display: none;">
+                    No books available in the catalogue.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Student Management System. All rights reserved.</p>
+    </footer>
+
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

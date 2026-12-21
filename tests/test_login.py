@@ -3,49 +3,67 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.chrome.options import Options
+import uuid
 
-driver = webdriver.Chrome()
 
-try:
-    # Open the login page
-    driver.get("http://127.0.0.1:5500/Websites/login.html")
-    driver.maximize_window()
+def test_login():
 
-    # Display page title
-    print("Page title:", driver.title)
+    options = Options()
+    driver = webdriver.Chrome(options=options)
+    wait = WebDriverWait(driver, 10)
 
-    # Check that the login form exists
-    login_form = driver.find_element(By.ID, "loginForm")
-    print("Login form found successfully!")
+    try:
+        driver.maximize_window()
 
-    # Enter valid test inputs
-    driver.find_element(By.ID, "loginEmail").send_keys(
-        "student@example.com"
-    )
-    driver.find_element(By.ID, "loginPassword").send_keys("Test123")
+        # Generate unique student details
+        unique_id = uuid.uuid4().hex[:8]
+        email = f"joey_{unique_id}@example.com"
 
-    # Click the Login button
-    driver.find_element(By.ID, "loginButton").click()
+        # STEP 1: Open registration page
+        driver.get("http://127.0.0.1:5500/Websites/index.html")
 
-    # Wait for the login message
-    message = WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located((By.ID, "loginMessage"))
-    )
+        print("Registration page opened successfully!")
 
-    # Verify the validation message
-    expected_message = (
-        "Input validation successful. "
-        "Login authentication is not implemented yet."
-    )
+        # STEP 2: Register student
+        driver.find_element(By.ID, "name").send_keys("joey")
+        driver.find_element(By.ID, "email").send_keys(email)
+        driver.find_element(By.ID, "password").send_keys("chandler@123")
+        driver.find_element(By.ID, "confirmPassword").send_keys("chandler@123")
 
-    if message.text == expected_message:
-        print("Login input validation test passed!")
-    else:
-        print("Login input validation test failed!")
-        print("Actual message:", message.text)
+        driver.find_element(By.ID, "registerButton").click()
 
-    # Keep browser open until you press Enter
-    input("Press Enter here to close the browser...")
+        # Verify registration
+        wait.until(
+            EC.text_to_be_present_in_element(
+                (By.ID, "message"),
+                "Registration successful! You can now log in."
+            )
+        )
 
-finally:
-    driver.quit()
+        print("Student registration test passed!")
+
+        # STEP 3: Open login page
+        driver.get("http://127.0.0.1:5500/Websites/login.html")
+
+        print("Login page opened successfully!")
+
+        # STEP 4: Enter login details
+        driver.find_element(By.ID, "loginName").send_keys("joey")
+        driver.find_element(By.ID, "loginEmail").send_keys(email)
+        driver.find_element(By.ID, "loginPassword").send_keys("chandler@123")
+
+        # STEP 5: Click Login
+        driver.find_element(By.ID, "loginButton").click()
+
+        # STEP 6: Verify login
+        wait.until(
+            EC.url_contains("dashboard.html")
+        )
+
+        assert "dashboard.html" in driver.current_url
+
+        print("Valid login test passed!")
+
+    finally:
+        driver.quit()

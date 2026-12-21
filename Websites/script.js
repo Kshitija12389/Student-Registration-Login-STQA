@@ -1,4 +1,5 @@
-const registrationForm = document.getElementById("novalidate");
+
+const registrationForm = document.getElementById("registrationForm");
 const message = document.getElementById("message");
 
 registrationForm.addEventListener("submit", function (event) {
@@ -27,13 +28,12 @@ registrationForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // At least 8 characters, one letter, one number,
-    // and one special character
-        const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d\s])\S{8,}$/;
+    const passwordPattern =
+        /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d\s])\S{8,}$/;
 
     if (!passwordPattern.test(password)) {
         showMessage(
-            "Password must have at least 8 characters.",
+            "Password must have at least 8 characters, one letter, one number and one special character.",
             "red"
         );
         return;
